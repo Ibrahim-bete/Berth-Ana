@@ -1,0 +1,9 @@
+# contacts_data/.htaccess
+# Bloquer l'accès direct au fichier JSON depuis le navigateur
+<Files "contacts.json">
+    Order Allow,Deny
+    Deny from all
+</Files>
+
+# Alternative : bloquer tout accès au dossier
+# Deny from all

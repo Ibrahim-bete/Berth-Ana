@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produit Biss</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --jaune: #f5c400;
+            --noir: #0c0c0c;
+            --blanc: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Segoe UI", sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--noir);
+            color: var(--blanc);
+        }
+
+        /* HEADER & NAVIGATION */
+        .header-produit {
+            background: linear-gradient(135deg, #000, #1a1a1a);
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(245, 196, 0, 0.2);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .header-produit h1 {
+            color: var(--jaune);
+            font-size: 26px;
+        }
+
+        .logo-area img {
+            height: 50px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--blanc);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--jaune);
+        }
+
+        /* BOUTON WHATSAPP STYLISÉ */
+        .whatsapp-nav-btn {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .whatsapp-nav-btn:hover {
+            background: linear-gradient(135deg, #128C7E 0%, #25D366 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+            border-color: rgba(37, 211, 102, 0.5);
+            color: white;
+        }
+        /* BOUTON RETOUR STYLISÉ - SANS FLÈCHE */
+        .btn-retour {
+            text-decoration: none;
+            color: var(--noir);
+            background: linear-gradient(135deg, var(--jaune) 0%, #f0c808 100%);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            border: 2px solid transparent;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-retour:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(135deg, #f0c808 0%, var(--jaune) 100%);
+            border-color: rgba(255, 215, 0, 0.5);
+        }
+
+        .btn-retour:active {
+            transform: translateY(-1px) scale(0.98);
+        }
+
+        /* SECTION PRINCIPALE */
+        .produit-container {
+            padding: 100px 8% 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .produit-image video {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 16 / 9; 
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(245,196,0,0.25);
+            animation: float 4s ease-in-out infinite;
+            display: block;
+            background-color: #000;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+            100% { transform: translateY(0); }
+        }
+
+        .produit-content h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: var(--jaune);
+        }
+
+        .produit-content p {
+            line-height: 1.7;
+            opacity: 0.9;
+        }
+        /* BOUTON APPEL TÉLÉPHONIQUE STYLISÉ */
+.phone-nav-btn {
+    background: linear-gradient(135deg, #007AFF 0%, #0056CC 100%);
+    color: white;
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 4px 15px rgba(0, 122, 255, 0.3);
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.phone-nav-btn:hover {
+    background: linear-gradient(135deg, #0056CC 0%, #007AFF 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 122, 255, 0.5);
+    border-color: rgba(0, 122, 255, 0.5);
+    color: white;
+}
+
+/* Animation pour le bouton d'appel */
+@keyframes phone-ring {
+    0% { transform: rotate(0); }
+    15% { transform: rotate(15deg); }
+    30% { transform: rotate(-10deg); }
+    45% { transform: rotate(10deg); }
+    60% { transform: rotate(-5deg); }
+    75% { transform: rotate(5deg); }
+    100% { transform: rotate(0); }
+}
+
+.phone-nav-btn:hover i {
+    animation: phone-ring 0.5s ease-in-out;
+}
+
+/* Espacement entre les boutons */
+.nav-links li {
+    list-style-type: none;
+    margin-right: 10px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 15px; /* Réduit l'espace pour accommoder les deux boutons */
+    align-items: center;
+}
+
+        /* UTILISATION */
+        .utilisation {
+            margin-top: 30px;
+        }
+
+        .utilisation h3 {
+            color: var(--jaune);
+            margin-bottom: 10px;
+        }
+
+        .utilisation ul {
+            list-style: none;
+        }
+
+        .utilisation li {
+            margin-bottom: 8px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .utilisation li::before {
+            content: "✔";
+            color: var(--jaune);
+            position: absolute;
+            left: 0;
+        }
+
+        /* FAQ & CONTACT */
+        .extra-section {
+            padding: 80px 8%;
+            border-top: 1px solid #222;
+        }
+
+        .extra-section h2 {
+            color: var(--jaune);
+            margin-bottom: 30px;
+            text-align: center;
+            font-size: 28px;
+        }
+
+        .faq-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: #151515;
+            padding: 20px 25px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--jaune);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .faq-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(245, 196, 0, 0.2);
+        }
+
+        .faq-item h4 {
+            color: var(--jaune);
+            margin-bottom: 10px;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .faq-item h4::before {
+            content: "❓";
+            font-size: 20px;
+        }
+
+        .faq-item p {
+            line-height: 1.7;
+            color: #ddd;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-box {
+            background: #151515;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #222;
+            transition: border-color 0.3s ease;
+        }
+
+        .contact-box:hover {
+            border-color: var(--jaune);
+        }
+
+        .contact-box h3 {
+            color: var(--jaune);
+            margin-bottom: 20px;
+        }
+
+        .contact-box p {
+            margin-bottom: 10px;
+            line-height: 1.8;
+        }
+
+        /* NOUVEAU FORMULAIRE STYLISÉ */
+        #productForm {
+            max-width: 100%;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--jaune);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        #productForm input[type="text"],
+        #productForm input[type="email"],
+        #productForm input[type="tel"],
+        #productForm select,
+        #productForm textarea {
+            width: 100%;
+            padding: 12px 15px;
+            background: #222;
+            border: 2px solid #444;
+            color: white;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        #productForm input:focus,
+        #productForm select:focus,
+        #productForm textarea:focus {
+            outline: none;
+            border-color: var(--jaune);
+            box-shadow: 0 0 0 3px rgba(245, 196, 0, 0.1);
+        }
+
+        #productForm select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23f5c400' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 40px;
+            background-color: #222;
+        }
+
+        #productForm textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, var(--jaune) 0%, #f8d10b 100%);
+            color: var(--noir);
+            border: none;
+            border-radius: 6px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(4, 190, 29, 0.3);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 196, 0, 0.5);
+            background: linear-gradient(135deg, #0cbb32 0%, var(--jaune) 100%);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        .btn-submit i {
+            margin-right: 8px;
+        }
+
+        /* Messages de réponse */
+        #formResponse {
+            padding: 15px;
+            border-radius: 6px;
+            font-weight: 600;
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        #formResponse.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        #formResponse.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* MENU BURGER MOBILE */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--jaune);
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .produit-container, .contact-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .header-produit {
+                flex-wrap: wrap;
+            }
+
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                background: #1a1a1a;
+                flex-direction: column;
+                width: 200px;
+                padding: 20px;
+                border-radius: 0 0 0 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .btn-retour {
+                margin-top: 10px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .header-produit h1 {
+                font-size: 20px;
+            }
+
+            .logo-area img {
+                height: 40px;
+            }
+
+            .produit-content h2 {
+                font-size: 24px;
+            }
+
+            .btn-retour {
+                padding: 10px 22px;
+                font-size: 0.85rem;
+            }
+
+            .faq-item h4 {
+                font-size: 16px;
+            }
+            
+            .whatsapp-nav-btn {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header-produit">
+        <div class="logo-area">
+            <img src="../Images/logo-rond.png" alt="logo biss">
+            <h1>BISS</h1>
+        </div>
+        <nav>
+            <ul class="nav-links" id="navMenu">
+                <li><a href="#presentation">Présentation</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li>
+                      <!-- Bouton Appel -->
+            <a href="tel:+237672843455" class="phone-nav-btn">
+                <i class="fas fa-phone"></i> Appeler
+            </a>
+        </li>
+        <li>
+                    <a href="https://wa.me/237654543779?text=Bonjour%20Berth-Ana%20Incorporation%2C%0A%0AJe%20viens%20vers%20vous%20pour%20plus%20de%20renseignements%20sur%20le%20produit%20BISS.%0A%0ACordialement" 
+                       target="_blank" 
+                       class="whatsapp-nav-btn">
+                        <i class="fab fa-whatsapp"></i> WhatsApp
+                    </a>
+                </li>
+            </ul>
+        </nav>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+        <a href="javascript:void(0);" onclick="window.history.back();" class="btn-retour">Retour</a>
+    </header>
+
+    <section id="presentation" class="produit-container">
+        <div class="produit-image">
+            <video autoplay muted loop playsinline controls>
+                <source src="../Images/videoBiss.mp4" type="video/mp4">
+                Votre navigateur ne supporte pas la lecture de vidéos.
+            </video>
+        </div>
+
+        <div class="produit-content">
+            <h2>BISS – Business Intelligent Smart System</h2>
+            <p>
+                BISS est une plateforme intelligente dédiée à la gestion stratégique
+                des entreprises. Elle centralise les informations clés afin
+                d'améliorer la performance, la productivité et la prise de décision.
+            </p>
+
+            <div class="utilisation">
+                <h3>Comment utiliser BISS ?</h3>
+                <ul>
+                    <li>Accéder à l'interface via navigateur</li>
+                    <li>Configurer les modules selon l'activité</li>
+                    <li>Analyser les données en temps réel</li>
+                    <li>Générer des rapports intelligents</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="extra-section">
+        <h2>Questions Fréquentes</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <h4>Comment puis-je surveiller mes locaux en temps réel ?</h4>
+                <p>Veillez sur tout ce qui vous est cher en temps réel, à travers votre smartphone. Voir et entendre tout ce qui se passe dans une pièce ou un espace en temps réel, avec possibilité de parler directement à tous ceux qui s'y trouvent.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Le système offre-t-il une sécurité instantanée ?</h4>
+                <p>BISS vous procure une sécurité optimale et instantanée. Il déclenche automatiquement une alarme en cas d'intrusion et peut même appeler automatiquement les forces de l'ordre pour intervenir.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Comment fonctionne la détection d'intrusion ?</h4>
+                <p>Le système prévient les cas d'intrusions et de vol, et vous alerte directement sur votre smartphone grâce au détecteur de personnes, d'objets et de mouvements.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Puis-je surveiller mes chantiers à distance ?</h4>
+                <p>Absolument ! Veillez à l'avancée de vos travaux en votre absence en ayant un regard constant à travers votre smartphone, 24H/24 et 7J/7.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Le système permet-il la communication de masse ?</h4>
+                <p>Oui, BISS permet de faire une communication de masse en grande surface. Idéale pour les grandes surfaces, les supermarchés et les secrétariats dans tout le périmètre couvert par le système.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Quel est le niveau de surveillance offert ?</h4>
+                <p>BISS est un centre de surveillance intelligent en temps réel 24H/24, 7J/7, vous garantissant une tranquillité d'esprit totale.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Puis-je personnaliser les tableaux de bord ?</h4>
+                <p>Absolument, BISS permet une configuration modulaire pour s'adapter précisément à votre secteur d'activité et à vos besoins spécifiques.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>BISS est-il compatible avec d'autres systèmes ?</h4>
+                <p>Oui, BISS offre des API et des connecteurs pour s'intégrer facilement avec vos outils et systèmes existants.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="extra-section">
+        <h2>Contactez l'assistance</h2>
+        <div class="contact-grid">
+            <div class="contact-box">
+                <h3>Nos Coordonnées</h3>
+                <p>📍 Logpom, Douala - Cameroun</p>
+                <p>📧 contact@berth-ana.com</p>
+                <p>📞 +237 654 543 779</p>
+                <p>🕒 Lun - Ven: 8h - 17h30</p>
+                <p>🕒 Sam: 8h - 12h</p>
+            </div>
+            <div class="contact-box">
+                <h3>Envoyez un message</h3>
+                <form id="productForm" method="POST">
+                    <!-- Champ produit caché avec valeur BISS -->
+                    <input type="hidden" id="produit" name="produit" value="BISS">
+
+                    <!-- Nom et Prénom -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nom">Nom </label>
+                            <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="prenom">Prénom </label>
+                            <input type="text" id="prenom" name="prenom" placeholder="Votre prénom" required>
+                        </div>
+                    </div>
+
+                    <!-- Email et Téléphone -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email </label>
+                            <input type="email" id="email" name="email" placeholder="votre@email.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="telephone">Téléphone</label>
+                            <input type="tel" id="telephone" name="telephone" placeholder="+237 6XX XXX XXX">
+                        </div>
+                    </div>
+
+                    <!-- Ville et Pays -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ville">Ville</label>
+                            <input type="text" id="ville" name="ville" placeholder="Votre ville">
+                        </div>
+                        <div class="form-group">
+                            <label for="pays">Pays</label>
+                            <input type="text" id="pays" name="pays" value="Cameroun" placeholder="Votre pays">
+                        </div>
+                    </div>
+
+                    <!-- Message personnalisé -->
+                    <div class="form-group">
+                        <label for="message">Message complémentaire</label>
+                        <textarea id="message" name="message" rows="4" placeholder="Informations supplémentaires, questions spécifiques..."></textarea>
+                    </div>
+
+                    <!-- Bouton d'envoi -->
+                    <button type="submit" class="btn-submit">
+                        <i class="fas fa-paper-plane"></i> Envoyer ma demande
+                    </button>
+
+                    <!-- Message de réponse -->
+                    <div id="formResponse" style="display: none;"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Animation d'apparition du contenu
+        document.addEventListener("DOMContentLoaded", () => {
+            const content = document.querySelector(".produit-content");
+            content.style.opacity = 0;
+            content.style.transform = "translateY(30px)";
+
+            setTimeout(() => {
+                content.style.transition = "0.8s ease";
+                content.style.opacity = 1;
+                content.style.transform = "translateY(0)";
+            }, 300);
+        });
+
+        // Menu burger pour mobile
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Fermer le menu lors du clic sur un lien
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // GESTION DU FORMULAIRE AVEC DEBUG ET NETTOYAGE JSON
+        document.getElementById('productForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const responseDiv = document.getElementById('formResponse');
+            
+            // Récupérer les données
+            const produit = formData.get('produit');
+            const nom = formData.get('nom');
+            const prenom = formData.get('prenom');
+            const messageOriginal = formData.get('message');
+            
+            // Créer le message personnalisé
+            const messagePersonnalise = `Bonjour Berth-Ana,
+
+Je viens vers vous pour le produit : ${produit}
+
+${messageOriginal ? messageOriginal : 'Je souhaiterais obtenir plus d\'informations sur ce produit.'}
+
+Cordialement,
+${prenom} ${nom}`;
+            
+            // Remplacer le message dans formData
+            formData.set('message', messagePersonnalise);
+            formData.set('objet', `Demande d'information - ${produit}`);
+            
+            // Afficher un message de chargement
+            responseDiv.style.display = 'block';
+            responseDiv.className = '';
+            responseDiv.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Envoi en cours...';
+            
+            // DEBUG: Afficher dans la console
+            console.log('=== ENVOI DES DONNÉES ===');
+            for (let [key, value] of formData.entries()) {
+                console.log(key + ': ' + value);
+            }
+            
+            // Envoyer les données
+            fetch('send_contactbiss.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => {
+                console.log('Status HTTP:', response.status);
+                console.log('Content-Type:', response.headers.get('content-type'));
+                
+                if (!response.ok) {
+                    throw new Error('Erreur HTTP: ' + response.status);
+                }
+                
+                return response.text();
+            })
+            .then(text => {
+                console.log('=== RÉPONSE BRUTE ===');
+                console.log(text);
+                
+                // NETTOYAGE ROBUSTE DU JSON
+                const cleanJSONResponse = (dirtyText) => {
+                    let clean = dirtyText.trim();
+                    
+                    // 1. Supprimer BOM UTF-8
+                    if (clean.charCodeAt(0) === 0xFEFF) {
+                        clean = clean.slice(1);
+                    }
+                    
+                    // 2. Trouver le premier { et le dernier }
+                    const firstBrace = clean.indexOf('{');
+                    const lastBrace = clean.lastIndexOf('}');
+                    
+                    if (firstBrace !== -1 && lastBrace !== -1 && lastBrace > firstBrace) {
+                        // Extraire uniquement l'objet JSON
+                        clean = clean.substring(firstBrace, lastBrace + 1);
+                    }
+                    
+                    // 3. Supprimer les caractères de contrôle
+                    clean = clean.replace(/[\u0000-\u0019]/g, '');
+                    
+                    return clean.trim();
+                };
+                
+                try {
+                    const cleanedText = cleanJSONResponse(text);
+                    console.log('=== TEXTE NETTOYÉ ===');
+                    console.log(cleanedText);
+                    
+                    const data = JSON.parse(cleanedText);
+                    console.log('=== DONNÉES PARSÉES ===');
+                    console.log(data);
+                    
+                    if (data.success) {
+                        responseDiv.className = 'success';
+                        responseDiv.innerHTML = '<i class="fas fa-check-circle"></i> ' + data.message;
+                        
+                        // Réinitialiser le formulaire
+                        document.getElementById('productForm').reset();
+                        document.getElementById('produit').value = 'BISS';
+                        
+                        // Cacher le message après 5 secondes
+                        setTimeout(() => {
+                            responseDiv.style.display = 'none';
+                        }, 5000);
+                    } else {
+                        responseDiv.className = 'error';
+                        responseDiv.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + data.message;
+                    }
+                    
+                } catch (parseError) {
+                    console.error('=== ERREUR DE PARSING ===');
+                    console.error('Erreur:', parseError);
+                    console.error('Texte original:', text);
+                    
+                    // Fallback: vérifier si le succès est dans le texte
+                    if (text.includes('"success":true') || text.includes("success:true")) {
+                        responseDiv.className = 'success';
+                        responseDiv.innerHTML = '<i class="fas fa-check-circle"></i> Votre message a été envoyé avec succès !';
+                        document.getElementById('productForm').reset();
+                        document.getElementById('produit').value = 'BISS';
+                        setTimeout(() => {
+                            responseDiv.style.display = 'none';
+                        }, 5000);
+                    } else {
+                        responseDiv.className = 'error';
+                        responseDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Erreur: ' + parseError.message;
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('=== ERREUR ===');
+                console.error(error);
+                
+                responseDiv.className = 'error';
+                responseDiv.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Erreur: ' + error.message;
+            });
+        });
+    </script>
+</body>
+</html>

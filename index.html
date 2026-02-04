@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BAI</title>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body, html { height:100%; font-family:"Segoe UI", Arial, sans-serif; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+
+    /*variables*/
+:root{
+    /* Box shadow */
+    --box-shadow: 2px 2px 10px 4px rgb(14 55 54 / 15%); 
+}
+    /* --- HEADER --- */
+    header {
+      position:fixed;
+      top:0; left:0;
+      width:100%;
+      height:70px;
+      background:#000;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 2rem;
+      z-index:1000;
+    }
+    .logo {
+      font-size:1.5rem;
+      font-weight:bold;
+      color:#FFD700; /* jaune royal */
+      text-transform:uppercase;
+      letter-spacing:2px;
+    }
+    .logo img {
+      height: 50px;
+      width: auto;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+    nav ul {
+      list-style:none;
+      display:flex;
+      gap:2rem;
+    }
+    nav ul li a {
+      text-decoration:none;
+      color:#fff;
+      font-weight:500;
+      transition:color 0.3s;
+    }
+    nav ul li a:hover { color:#FFD700; }
+
+    @media(max-width:768px){
+      nav ul { display:none; flex-direction:column; background:#000; position:absolute; top:70px; right:0; width:200px; padding:1rem; }
+      nav ul.show { display:flex; }
+      .menu-toggle { display:block; cursor:pointer; font-size:1.5rem; color:#FFD700; }
+    }
+    @media(min-width:769px){ .menu-toggle { display:none; } }
+/* =========================
+   RESPONSIVE NAVBAR
+   ========================= */
+
+@media (max-width: 768px) {
+
+  header {
+    padding: 0 1rem;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .logo img {
+    height: 38px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .logo {
+    font-size: 0.95rem;
+  }
+
+  .logo img {
+    height: 34px;
+  }
+}
+
+
+
+    /* --- CAROUSEL --- */
+    .carousel { position:relative; width:100%; height:100vh; overflow:hidden; margin-top: 10px; }
+    .carousel-track { display:flex; width:100%; height:100%; transition:transform 1s ease-in-out; }
+    .slide {
+      flex:0 0 100%;
+      height:100vh;
+      position:relative;
+      background-size:cover;
+      background-position:center;
+    }
+
+    /* Overlay dégradé noir -> transparent */
+    .overlay {
+      position:absolute;
+      bottom:0; left:0; right:0;
+      height:100%;
+      background:linear-gradient(to top, rgba(43, 29, 1, 0), rgba(44, 36, 1, 0.651), rgba(0,0,0,0));
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      padding:2rem;
+      text-align:center;
+      color:#fff;
+      z-index:112;
+      
+    }
+
+   
+      
+
+    .overlayDesign {
+      position:absolute;
+      bottom:0; left:0; right:0;
+      height:130%;
+      background:linear-gradient(to top, rgba(43, 29, 1, 0), rgba(104, 85, 0, 0), rgba(0,0,0,0));
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-end;
+      padding:2rem;
+      text-align:center;
+      color:#fff;
+      z-index:111;
+      border-radius: 100%;
+      
+      width: 200%;
+      left: -50%;
+      animation: borderGlow 4s ease-in-out infinite;
+    }
+
+    .overlayDesignBlack {
+      position:absolute;
+      bottom:0; left:0; right:0;
+      height:130%;
+      background:linear-gradient(to top, rgba(43, 29, 1, 0), rgba(104, 85, 0, 0), rgba(0,0,0,0));
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-end;
+      padding:2rem;
+      text-align:center;
+      color:#fff;
+      z-index:111;
+      border-radius: 100%;
+      
+      width: 200%;
+      left: -50%;
+      bottom: 30px;
+     
+    }
+
+    .overlayDesignBg {
+      position:absolute;
+      bottom:0; left:0; right:0;
+      height:130%;
+      background:linear-gradient(to top, rgba(43, 29, 1, 0), rgba(104, 85, 0, 0.164), rgba(0,0,0,0));
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:flex-end;
+      padding:2rem;
+      text-align:center;
+      color:#fff;
+      z-index:111;
+      border-bottom: #020202 solid 90px;
+      width: 200%;
+      left: -50%;
+      bottom: -10px;
+      
+    }
+
+    .overlay h2 {
+      font-size:2.5rem;
+      margin-bottom:0.5rem;
+      color:#FFD700;
+    }
+    .overlay p {
+      font-size:1.2rem;
+      margin-bottom:1rem;
+    }
+    .overlay .btn {
+      padding:0.75rem 1.5rem;
+      font-size:1rem;
+      border:none;
+      border-radius:4px;
+      background:#FFD700;
+      color:#111;
+      cursor:pointer;
+      transition:background 0.3s;
+       text-decoration: none;
+    }
+    .overlay .btn:hover { background:#fff; color:#000; }
+
+    /* Dots */
+    .dots { position:absolute; bottom:20px; left:50%; transform:translateX(-50%); display:flex; gap:10px; z-index:2; }
+    .dot { width:12px; height:12px; border-radius:50%; background:#bbb; cursor:pointer; }
+    .dot.active { background:#FFD700; }
+
+/* ===== FIX CLIC BOUTONS CAROUSEL ===== */
+
+/* Overlays décoratifs = visuels seulement */
+.overlayDesign,
+.overlayDesignBg,
+.overlayDesignBlack {
+  pointer-events: none;
+}
+
+/* Zone interactive */
+.overlay {
+  position: absolute;
+  z-index: 200;
+  pointer-events: auto;
+}
+
+/* Boutons toujours cliquables */
+.overlay .btn {
+  position: relative;
+  z-index: 300;
+  pointer-events: auto;
+  text-decoration: none;
+}
+
+/* Sécurité si drag JS */
+.carousel-track {
+  pointer-events: none;
+}
+
+.slide,
+.overlay,
+.overlay .btn {
+  pointer-events: auto;
+}
+
+    
+
+
+
+    /*apropos*/
+.apropos{
+     display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(17rem, auto));
+      gap: 1.5rem;
+       padding: 30px;
+       margin-bottom: -40px;
+
+        background-color: #0c0b0a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.apropos-img img{
+    border-radius: 0.5rem;
+    width: 130%;
+    margin: 10px;
+}
+
+.apropos-text{
+margin-top: -50px;
+margin-left: 40px;
+padding: 150px;
+}
+
+.apropos-text h2{
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    color: #FFD700;
+    text-align: center;
+}
+
+.apropos-text p{
+font-size: 0.938 rem;
+    margin: 0.5rem 0 1.1rem;
+    color: #edeae3;
+}
+/* =========================
+   RESPONSIVE - A PROPOS
+   ========================= */
+
+@media (max-width: 1024px) {
+  .apropos {
+    padding: 40px 20px;
+  }
+
+  .apropos-text {
+    padding: 80px 40px;
+  }
+
+  .apropos-img img {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  .apropos {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .apropos-text {
+    padding: 40px 20px;
+    margin-top: 0;
+  }
+
+  .apropos-text h2 {
+    font-size: 1.5rem;
+  }
+
+  .apropos-img img {
+    width: 100%;
+    max-width: 350px;
+    margin: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .apropos-text {
+    padding: 30px 15px;
+  }
+
+  .apropos-text p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+}
+
+
+
+/*produits*/
+:root {
+  --gap: 20px;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* SECTION */
+.produits-section {
+  padding: 80px 0;
+  background: #000;
+}
+
+/* CONTAINER */
+.container {
+  width: min(1200px, 94%);
+  margin: auto;
+}
+
+/* TITRE */
+.section-title {
+  text-align: center;
+  color: #ffd700;
+  font-size: 1.8rem;
+  margin-bottom: 50px;
+  opacity: 0;
+  transform: translateY(60px);
+  transition: 0.8s ease;
+}
+
+.section-title.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* CAROUSEL */
+.carousels {
+  position: relative;
+  --slides-to-show: 3;
+}
+
+@media (max-width: 900px) {
+  .carousels { --slides-to-show: 2; }
+}
+
+@media (max-width: 600px) {
+  .carousels { --slides-to-show: 1; }
+}
+
+.carousels-track-container {
+  overflow: hidden;
+}
+
+.carousels-track {
+  display: flex;
+  gap: var(--gap);
+  transition: transform 0.6s ease;
+}
+
+.carousels-slide {
+  flex: 0 0 calc(
+    (100% - ((var(--slides-to-show) - 1) * var(--gap)))
+    / var(--slides-to-show)
+  );
+  opacity: 0;
+  transform: translateX(80px);
+  transition: 0.6s ease;
+}
+
+.carousels-slide.in-view {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* CARD */
+.card {
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  height: 100%;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  
+  
+}
+
+.card img {
+  width: 80%;
+  height: 300px;
+  object-fit:cover;
+  padding: 18px;
+  display: block;
+  margin: 0 auto;
+}
+
+.card-body {
+  padding: 25px;
+}
+
+.card-body h3 {
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.card-body p {
+  color: #444;
+  margin-bottom: 15px;
+  display: block;
+  text-align: center;
+}
+
+.btn-site {
+  background: #ffd700;
+  color: #000;
+  padding: 8px 12px;
+  
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  place-items: center;
+  justify-content: center;
+  display:flex;
+  font-size: 0.9rem;
+}
+
+/* FLÈCHES */
+.carousels-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: #111;
+  color: #fff;
+  font-size: 24px;
+  z-index: 10;
+}
+
+.carousels-btn.prev { left: -22px; }
+.carousels-btn.next { right: -22px; }
+
+@media (max-width: 600px) {
+  .carousels-btn {
+    display: none;
+  }
+}
+/* =========================
+   FIX PRODUITS MOBILE - HAUTEUR PRO
+   ========================= */
+
+@media (max-width: 768px) {
+
+  /* Section plus compacte */
+  .produits-section {
+    padding: 50px 0;
+  }
+
+  /* Track normalisé */
+  .carousels-track {
+    transform: none !important;
+    flex-wrap: wrap;
+    row-gap: 30px;
+  }
+
+  .carousels-track-container {
+    overflow: visible;
+  }
+
+  /* Chaque carte = hauteur maîtrisée */
+  .carousels-slide {
+    flex: 0 0 100%;
+    opacity: 1;
+    transform: none;
+    display: flex;
+    justify-content: center;
+  }
+
+  /* Carte */
+  .card {
+    width: 95%;
+    max-width: 420px;
+    height: auto;
+  }
+
+  /* Image proportionnelle */
+  .card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    background: #fff;
+    padding: 15px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  /* Corps de la carte */
+  .card-body {
+    padding: 18px;
+    text-align: center;
+  }
+
+  .card-body h3 {
+    font-size: 1.1rem;
+  }
+
+  .card-body p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .btn-site {
+    margin-top: 12px;
+    padding: 10px 18px;
+  }
+
+  /* Flèches supprimées */
+  .carousels-btn {
+    display: none;
+  }
+}
+
+/* Ultra petits écrans */
+@media (max-width: 480px) {
+  .card img {
+    height: 180px;
+  }
+
+  .card {
+    width: 100%;
+  }
+}
+
+
+
+    /*partenaires*/
+/* TITRE */
+.heading {
+    text-align: center;
+}
+
+.heading h2 {
+    font-size: 1.8rem;
+    text-transform: uppercase;
+    color: #FFD700;
+    margin-bottom: 2rem;
+}
+
+/* SECTION */
+.partenaires {
+    background-color: #0c0b0a;
+    padding: 4rem 8%;
+}
+
+/* CONTAINER : gauche / droite */
+.partenaires-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    align-items: center;
+}
+
+/* BOX */
+.partenaires-container .box {
+    background: #111;
+    border: 2px solid #FFD700;   /* CADRE JAUNE */
+    border-radius: 14px;
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.6);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Effet hover élégant */
+.partenaires-container .box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 0 25px rgba(255, 215, 0, 0.35);
+}
+
+/* Image légèrement encadrée aussi */
+.partenaires-container img {
+    width: 100%;
+    height: 220px;
+    object-fit: contain;
+    background: #ffffff;        /* FOND BLANC */
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid #FFD700;  /* rappel du jaune */
+    margin-bottom: 1rem;
+}
+
+
+/* TEXTE */
+.partenaires-container .box h3 {
+    color: #FFD700;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.partenaires-container .box h5{
+    color: #ffffff;
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+.partenaires-container .box p {
+    color: #ffffff;
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+
+.reveal-left {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.8s ease;
+}
+
+.reveal-right {
+    opacity: 0;
+    transform: translateX(50px);
+    transition: all 0.8s ease;
+}
+
+.box.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.btn-projet {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 10px 22px;
+    color: #000;
+    background: #FFD700;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+/* Hover élégant */
+.btn-projet:hover {
+    background: #ffffff;
+    color: #000;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .partenaires-container {
+        grid-template-columns: 1fr;
+    }
+}
+/* =========================
+   RESPONSIVE TITRE PARTENAIRES
+   ========================= */
+
+@media (max-width: 768px) {
+  .heading h2 {
+    font-size: 1.4rem;
+    line-height: 1.4;
+    padding: 0 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .heading h2 {
+    font-size: 1.2rem;
+  }
+}
+
+
+
+
+
+
+
+/* CONTACT SECTION */
+.contact-section {
+  background: #000;
+  padding: 100px 0;
+  color: #fff;
+}
+
+.contact-header {
+  width: min(900px, 92%);
+  margin: 0 auto 50px auto;
+  text-align: center;
+}
+
+.contact-header h2 {
+  color: #FFD700;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+}
+
+.contact-header p {
+  color: #ccc;
+}
+
+/* CADRE PROFESSIONNEL UNIQUE */
+.contact-card {
+  background: linear-gradient(135deg, #000 0%, #000000 100%);
+  width: min(800px, 90%);
+  margin: auto;
+  border-radius: 16px;
+  padding: 25px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3), 0 0 30px rgba(0, 0, 0, 0.2);
+  border: 2px solid #000000;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* SECTION FORMULAIRE */
+.contact-form-section {
+  width: 100%;
+  background-color: #000;
+  
+}
+
+.contact-form-section h3 {
+  color: #fff9f9;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+  border-bottom: 3px solid #FFD700;
+  padding-bottom: 8px;
+  background-color: #000;
+}
+
+.contact-form-section > p {
+  color: #ffeeee;
+  margin-bottom: 12px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  background-color: #000;
+  
+}
+
+/* FORMULAIRE PROFESSIONNEL */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: #000;
+}
+
+.form-group-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  background-color: #000;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group label {
+  color: #000;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.3px;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 2px solid #000000;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+  background: #fffbfb;
+  color: #000000;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: #000000;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: #FFD700;
+  box-shadow: 0 0 12px rgba(255, 215, 0, 0.25);
+  background: #ffffff;
+}
+
+.contact-form textarea {
+  resize: vertical;
+  min-height: 140px;
+  font-family: inherit;
+}
+
+/* CHECKBOX */
+.form-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.form-checkbox input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #FFD700;
+}
+
+.form-checkbox label {
+  color: #fff9f9;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin: 0;
+}
+
+/* BOUTON SUBMIT */
+.btn-submit {
+  background: linear-gradient(135deg, #FFD700 0%, #FFC700 100%);
+  border: 2px solid #FFC700;
+  padding: 15px 32px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #000;
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+  margin-top: 10px;
+  width: 100%;
+}
+
+.btn-submit:hover {
+  background: linear-gradient(135deg, #e6c200 0%, #d4b000 100%);
+  box-shadow: 0 6px 18px rgba(255, 215, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-submit:active {
+  transform: translateY(0);
+}
+
+/* SÉPARATEUR */
+.contact-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #000000 30%, #000000 70%, transparent);
+  margin: 25px 0;
+}
+/* SECTION INFOS EN BAS */
+.contact-info-section {
+  width: 100%;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start; /* Ajouté pour aligner les colonnes en haut */
+}
+
+.info-column h4 {
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #000000;
+  padding-bottom: 10px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center; /* Changé pour centrer verticalement les icônes */
+  gap: 15px;
+  margin-bottom: 20px;
+  min-height: 50px; /* Ajouté pour assurer une hauteur uniforme */
+}
+
+.contact-icon {
+  font-size: 1.6rem;
+  min-width: 30px;
+  width: 30px; /* Ajouté pour une largeur fixe */
+  text-align: center;
+  flex-shrink: 0;
+  color: #FFD700;
+  display: flex; /* Ajouté */
+  align-items: center; /* Ajouté */
+  justify-content: center; /* Ajouté */
+}
+
+.contact-item strong {
+  color: #fffcfc;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.contact-item p {
+  color: #555;
+  margin: 4px 0 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.contact-item a {
+  color: #000;
+  text-decoration: none;
+  font-weight: 600;
+  
+  font-size: 0.9rem;
+}
+
+.contact-item a:hover {
+ color:#aaa
+}
+
+.address-link {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+}
+
+.address-link:hover {
+  color: #fffef9;
+  text-decoration: underline;
+}
+
+/* RÉSEAUX SOCIAUX PROFESSIONNELS */
+.socials-professional {
+  display: flex;
+  flex-direction: column; /* Reste en column pour garder vertical */
+  gap: 20px; /* Ajusté pour correspondre au gap des contact-item */
+}
+
+.social-btn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 15px;
+  background: #f5f5f5;
+  border: 2px solid #FFD700;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #000;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  min-height: 50px; /* Ajouté pour correspondre à la hauteur des contact-item */
+}
+
+.social-btn:hover {
+  background: #FFD700;
+  color: #000;
+  transform: translateX(5px);
+}
+
+.social-btn img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  flex-shrink: 0; /* Ajouté pour empêcher le rétrécissement */
+}
+
+/* =========================
+   RESPONSIVE CONTACT
+   ========================= */
+
+@media (max-width: 900px) {
+  .contact-card {
+    padding: 35px;
+  }
+
+  .form-group-row {
+    grid-template-columns: 1fr;
+  }
+
+  .info-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .contact-card {
+    width: 95%;
+    border-radius: 12px;
+    padding: 25px;
+    gap: 25px;
+  }
+
+  .contact-header h2 {
+    font-size: 1.4rem;
+  }
+
+  .contact-header p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .contact-form-section h3,
+  .info-column h4 {
+    font-size: 1.15rem;
+  }
+
+  .form-group-row {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .info-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    font-size: 0.9rem;
+    padding: 10px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .contact-card {
+    padding: 20px;
+    border-radius: 10px;
+    gap: 20px;
+  }
+
+  .contact-form-section h3,
+  .info-column h4 {
+    font-size: 1.05rem;
+  }
+
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    font-size: 0.85rem;
+    padding: 9px 11px;
+  }
+
+  .contact-item {
+    gap: 12px;
+  }
+
+  .contact-icon {
+    font-size: 1.4rem;
+  }
+
+  .btn-submit {
+    padding: 12px 20px;
+    font-size: 0.85rem;
+  }
+}
+
+
+
+
+
+/* ===== FOOTER ===== */
+.footer {
+  background: #000;
+  color: #fff;
+  padding: 80px 0 30px;
+  position: relative;
+  overflow: hidden;
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,215,0,0.08), transparent 60%);
+  animation: footerGlow 10s linear infinite;
+}
+
+@keyframes footerGlow {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.footer-container {
+  width: min(1200px, 90%);
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 40px;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-box h3,
+.footer-box h4 {
+  color: #FFD700;
+  margin-bottom: 15px;
+}
+
+.footer-box p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #ddd;
+}
+
+.footer-box ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-box ul li {
+  margin-bottom: 10px;
+}
+
+.footer-box ul li a,
+.footer-box a {
+  color: #ccc;
+  text-decoration: none;
+  transition: color 0.3s, padding-left 0.3s;
+}
+
+.footer-box ul li a:hover,
+.footer-box a:hover {
+  color: #FFD700;
+  padding-left: 6px;
+}
+
+.socials {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.socials a {
+  font-size: 0.9rem;
+  border: 1px solid #FFD700;
+  padding: 6px 12px;
+  border-radius: 20px;
+  transition: background 0.3s, color 0.3s;
+}
+
+.socials a:hover {
+  background: #FFD700;
+  color: #000;
+}
+
+/* Footer bottom */
+.footer-bottom {
+  margin-top: 50px;
+  border-top: 1px solid rgba(255,215,0,0.3);
+  text-align: center;
+  padding-top: 20px;
+  font-size: 0.85rem;
+  color: #aaa;
+}
+      /*autre*/
+      .footer {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1s ease;
+}
+
+.footer.footer-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* =========================
+   RESPONSIVE FOOTER
+   ========================= */
+
+.footer-box p,
+.footer-box li,
+.footer-box a {
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+
+  .footer-container {
+    gap: 30px;
+  }
+
+  .footer-box h3,
+  .footer-box h4 {
+    font-size: 1.1rem;
+  }
+
+  .footer-box p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .footer {
+    padding: 60px 0 20px;
+  }
+
+  .footer-box {
+    text-align: center;
+  }
+}
+
+
+
+
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="logo"><img src="Images/logo.jpg" alt="">Berth-Ana Inc.</div>
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+    <nav>
+      <ul id="menu">
+       <li> <a href="#home">Accueil</a></li>
+          <li> <a href="#produits">Produits </a></li>
+           <li> <a href="#partenaires">Partenaires</a></li>
+            <li> <a href="#contact">Contacts</a></li>
+              <li> <a href="#apropos">A propos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CAROUSEL -->
+   <section class="home" id="home">
+  <div class="carousel">
+    <div class="overlayDesignBg">
+          
+    </div>
+    <div class="overlayDesign">
+          
+    </div>
+    <div class="overlayDesignBlack">
+          
+    </div>
+    <div class="carousel-track" id="track">
+      <div class="slide" style="background-image:url(Images/FINALEi.png);">
+        
+        <div class="overlay">
+          <h2>BERTH-ANA INCORPORATION</h2>
+          <p> <i>Smart World For Everyone</i></p>
+          <a href="#apropos" class="btn">Découvrir</a>
+        </div>
+      </div>
+
+      <div class="slide" style="background-image:url(Images/biss-head.png);">
+        <div class="overlay">
+            <h2>BERTH-ANA INTELLIGENT SECURITY SYSTEM (B.I.S.S)</h2>
+          <p>Gardez un Oeil et une Oreille Intelligente sur <br>
+            Tous ce qui Vous est Chère En Temps Réel</p>
+         <a href="Produits/Biss.html" class="btn">Explorer</a>
+        </div>
+      </div>
+
+      <div class="slide" style="background-image:url(Images/fondIman.png);">
+        <div class="overlay">
+         <h2>IManager</h2>
+           <p>Des solutions intelligentes pour la gestion de votre business</p>
+         <a href="Produits/Iman.html" class="btn">Explorer</a>
+        </div>
+      </div>
+
+      <div class="slide" style="background-image:url(Images/FondIcard.png);">
+        <div class="overlay">
+          <h2>Icard</h2> 
+          <p>La carte intelligente pour des transactions sécurisée</p>
+         <a href="Produits/Icard.html" class="btn">Explorer</a>
+        </div>
+      </div>
+
+      <div class="slide" style="background-image:url(Images/Fondxover.png);">
+        <div class="overlay">
+          <h2>Xover</h2>
+          <p>Sécurité, rapidité, intelligence</p>
+         <a href="Produits/Xover.html" class="btn">Explorer</a>
+        </div>
+      </div>
+
+      <div class="slide" style="background-image:url(Images/moyens-contact.png);">
+        <div class="overlay">
+          <h2>Intéressé ?</h2>
+          <p>Un accompagnement personnalisé ?</p>
+        <a href="#contact" class="btn">Contactez-nous</a>
+        </div>
+      </div>
+
+    </div>
+    <div class="dots" id="dots"></div>
+  </div>
+  </section>
+
+
+
+
+
+  <!--produits-->
+
+<!-- PRODUITS -->
+<section id="produits" class="produits-section">
+  <div class="container">
+    <h2 class="section-title">NOS PRODUITS</h2>
+
+    <div class="carousels" aria-label="Carrousel produits" role="region">
+      <button class="carousels-btn prev" aria-label="Précédent">&#8249;</button>
+
+      <div class="carousels-track-container">
+        <ul class="carousels-track">
+          <li class="carousels-slide">
+            <div class="card">
+              <img src="Images/logo-rond.png" alt="BISS">
+              <div class="card-body">
+                <h3>BISS</h3>
+                <p>Système de sécurité</p>
+                <a class="btn-site" href="Produits/Biss.html">Voir plus</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="carousels-slide">
+            <div class="card">
+              <img src="Images/iman.png" alt="IMAN">
+              <div class="card-body">
+                <h3>IMAN</h3>
+                <p>Système de gestion</p>
+                <a class="btn-site" href="Produits/Iman.html">Voir plus</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="carousels-slide">
+            <div class="card">
+              <img src="Images/icard.png" alt="icard">
+              <div class="card-body">
+                <h3>ICARD</h3>
+                <p>Système de payement par carte.</p>
+                <a class="btn-site" href="Produits/Icard.html">Voir plus</a>
+              </div>
+            </div>
+          </li>
+
+          <li class="carousels-slide">
+            <div class="card">
+              <img src="Images/logoX.png" alt="Xover">
+              <div class="card-body">
+                <h3>Xover</h3>
+                <p>Intelligence artificielle</p>
+                <a class="btn-site" href="Produits/Xover.html">Voir plus</a>
+              </div>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+
+      <button class="carousels-btn next" aria-label="Suivant">&#8250;</button>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- PARTENAIRES -->
+<section class="partenaires" id="partenaires">
+
+    <div class="heading">
+        <h2>NOS PARTENAIRES</h2>
+    </div>
+
+    <div class="partenaires-container">
+
+        <div class="box reveal-left">
+            <img src="images/saker.jpeg" alt="Partenaire 1">
+            <h3>Boulangerie Saker</h3>
+            <h5>Un partenaire local de confiance — production boulangère <br>
+              et distribution au Cameroun.</h5> <br>
+            <p>La Boulangerie Saker collabore avec Berth-Ana pour des solutions de sécurité et supervision de ses points de vente. Nous avons déployé des systèmes de surveillance, alarmes et intégration d'applications pour la gestion des ventes et stocks.</p> 
+            <br>
+            <a href="https://boulangeriesaker.com/" target="_blank" class="btn-projet">
+    Voir le projet
+</a> 
+        </div>
+
+        <div class="box reveal-right">
+            <img src="images/logo-rond.png" alt="Partenaire 2">
+            <h3>Biss</h3>
+              <h5>Fournisseur local — matériel et service après-vente.</h5> <br> <br> <br>
+            <p>Collaboration pour distribution et maintenance des équipements de sécurité dans la région.</p> <br> 
+            <a href="https://berth-ana.com/biss/" target="_blank" class="btn-projet">
+    Voir le projet
+</a>
+<br> 
+        </div>
+
+    </div>
+
+</section>
+
+
+    
+
+
+
+ <!-- CONTACT -->
+<section id="contact" class="contact-section">
+
+  <!-- TEXTE SUR FOND NOIR -->
+  <div class="contact-header">
+    <h2>Nous contacter</h2>
+    <p>
+      Nous sommes à votre écoute pour répondre à vos questions et
+      concrétiser vos projets informatiques.
+    </p>
+  </div>
+
+  <!-- CADRE UNIQUE PROFESSIONNEL -->
+  <div class="contact-card">
+
+    <!-- FORMULAIRE EN HAUT -->
+    <div class="contact-form-section">
+      <h3>Envoyez-nous un message</h3>
+      <p>Complétez le formulaire ci-dessous et un expert vous contactera rapidement pour discuter de votre projet.</p>
+
+      <form id="contactForm" class="contact-form" onsubmit="return submitContactForm(event)">
+        
+        <!-- Ligne 1 : Nom et Prénom -->
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="nom">Nom complet </label>
+            <input type="text" id="nom" name="nom" placeholder="Ex: wambo" required>
+          </div>
+          <div class="form-group">
+            <label for="prenom">Prénom </label>
+            <input type="text" id="prenom" name="prenom" placeholder="Ex: Jean" required>
+          </div>
+        </div>
+
+        <!-- Ligne 2 : Email et Téléphone -->
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="email">Email professionnel </label>
+            <input type="email" id="email" name="email" placeholder="exemple@entreprise.com" required>
+          </div>
+          <div class="form-group">
+            <label for="telephone">Téléphone </label>
+            <input type="tel" id="telephone" name="telephone" placeholder="+237 6XX XXX XXX" required>
+          </div>
+        </div>
+
+        <!-- Ligne 3 : Produit d'intérêt -->
+        <div class="form-group">
+          <label for="produit">Produit concerné </label>
+          <select id="produit" name="produit" required>
+            <option value="">-- Sélectionnez un produit --</option>
+            <option value="BISS">BISS - Système de sécurité</option>
+            <option value="ICARD">ICARD - Système de paiement</option>
+            <option value="IMAN">IMAN - Système de gestion</option>
+            <option value="XOVER">XOVER - Intelligence artificielle</option>
+            <option value="Autre">Autre / Plusieurs produits</option>
+          </select>
+        </div>
+
+        <!-- Ligne 4 : Ville et Pays -->
+        <div class="form-group-row">
+          <div class="form-group">
+            <label for="ville">Ville </label>
+            <input type="text" id="ville" name="ville" placeholder="Ex: Douala" required>
+          </div>
+          <div class="form-group">
+            <label for="pays">Pays </label>
+            <input type="text" id="pays" name="pays" placeholder="Ex: Cameroun" required>
+          </div>
+        </div>
+
+       
+
+        <!-- Ligne 6 : Objet -->
+        <div class="form-group">
+          <label for="objet">Objet du message </label>
+          <input type="text" id="objet" name="objet" placeholder="Ex: Demande de devis, Consultation, Support" required>
+        </div>
+
+        <!-- Ligne 7 : Message -->
+        <div class="form-group">
+          <label for="message">Message détaillé </label>
+          <textarea id="message" name="message" rows="6" placeholder="Décrivez clairement votre projet, vos besoins et objectifs..." required></textarea>
+        </div>
+
+        <!-- Checkbox Consentement -->
+        <div class="form-checkbox">
+          <input type="checkbox" id="consentement" name="consentement" required>
+          <label for="consentement">J'accepte que Berth-Ana me contacte au sujet de ma demande</label>
+        </div>
+
+        <!-- Bouton Envoi -->
+        <button type="submit" id="submitBtn" class="btn-submit">Envoyer ma demande</button>
+      </form>
+    </div>
+
+    <!-- SÉPARATEUR -->
+    <div class="contact-divider"></div>
+
+    <!-- INFORMATIONS DE CONTACT EN BAS -->
+    <div class="contact-info-section">
+      <div class="info-grid">
+        
+        <!-- Colonne 1 : Infos Directes -->
+        <div class="info-column">
+          <h4>Contactez-nous directement</h4>
+          
+          <div class="contact-item">
+            <span class="contact-icon">✉</span>
+            <div>
+              <strong>Email</strong>
+              <a href="mailto:contact@berth-ana.com">contact@berth-ana.com</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon">☎</span>
+            <div>
+              <strong>Téléphone</strong>
+              <a href="tel:+237654543779">+237 654 543 779</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon">🕐</span>
+            <div>
+              <strong>Horaires</strong>
+              <p>Lun - Ven: 08h - 17h30<br>Sam: 08h - 12h</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne 2 : Localisation -->
+        <div class="info-column">
+          <h4>Notre siège</h4>
+          
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <div>
+              <strong>Adresse</strong>
+              <a href="https://www.google.com/maps/dir/?api=1&destination=4.0506,9.7679&travelmode=driving" target="_blank" class="address-link">Logpom, Douala - Cameroun</a>
+            </div>
+          </div>
+
+          <div class="contact-item">
+            <span class="contact-icon">🌐</span>
+            <div>
+              <strong>Présence</strong>
+              <p>Cameroun - Région Littoral</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne 3 : Réseaux Sociaux -->
+        <div class="info-column">
+          <h4>Suivez-nous</h4>
+          
+          <div class="socials-professional">
+            <a href="https://www.facebook.com/berthanaincorporation/" target="_blank" class="social-btn">
+              <img src="Images/facebook.png" alt="Facebook">
+              <span>Facebook</span>
+            </a>
+            <a href="https://wa.me/237654543779" target="_blank" class="social-btn">
+              <img src="Images/whatsapp.png" alt="WhatsApp">
+              <span>WhatsApp</span>
+            </a>
+            <a href="#" target="_blank" class="social-btn">
+              <img src="Images/instagram.png" alt="Instagram">
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+
+<!--apropos-->
+    <section class="apropos" id="apropos">
+        
+        <div class="apropos-img">
+            <img src="images/FINALEi.png" alt="">
+        </div>
+        <div class="apropos-text">
+            <h2>Qui sommes-nous?</h2>
+            <p>Berth-Ana Incorporation est une entreprise de technologie de pointe spécialisée dans le développement 
+                de solutions intelligentes et automatisées. </p>
+               <p> Fondée en 2020, notre mission est de créer des 
+                technologies innovantes qui améliorent la vie quotidienne des individus et des entreprises.
+                 Nous nous engageons à fournir des produits et services de haute qualité qui répondent aux besoins évolutifs de nos clients.</p>
+        </div>
+    </section>
+
+
+
+
+
+
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer" id="footer">
+  <div class="footer-container">
+
+    <!-- Bloc 1 : Entreprise -->
+    <div class="footer-box">
+      <h3>BERT-ANA Incorporation</h3>
+      <p>
+        Solutions intelligentes de gestion, d'automatisation
+        et de sécurité basées sur l'intelligence artificielle.
+      </p>
+    </div>
+
+    <!-- Bloc 2 : Produits -->
+    <div class="footer-box">
+      <h4>Produits</h4>
+      <ul>
+        <li><a href="Produits/Iman.html">IMAN</a></li>
+        <li><a href="Produits/Icard.html">ICARD</a></li>
+        <li><a href="Produits/Xover.html">XOVER</a></li>
+        <li><a href="Produits/Biss.html">B.I.S.S</a></li>
+      </ul>
+    </div>
+
+    <!-- Bloc 3 : Liens rapides -->
+    <div class="footer-box">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#home">Accueil</a></li>
+        <li><a href="#produits">Produits</a></li>
+        <li><a href="#partenaires">partenaires</a></li>
+        <li><a href="#contact">Contacts</a></li>
+        <li><a href="#apropos">À propos</a></li>
+      </ul>
+    </div>
+
+    <!-- Bloc 4 : Contact -->
+    <div class="footer-box">
+      <h4>Contact</h4>
+      <p>Email : <a href="mailto:contact@bertana.com">contact@bertana.com</a></p>
+      <p>Tél : +237 654 543 779</p>
+
+      <div class="socials">
+        
+          <a href="https://wa.me/237654543779"> WhatsApp</a>
+      
+          <a href="https://www.facebook.com/berthanaincorporation/">Facebook</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Bas du footer -->
+  <div class="footer-bottom">
+    <p>© Copyright <span id="year"></span>  BERTH-ANA INCORPORATION. All Rights Reserved.</p>
+  </div>
+</footer>
+
+    
+
+
+
+
+
+  <script>
+
+    //CARROUSEL
+    const track = document.getElementById('track');
+    const slides = document.querySelectorAll('.slide');
+    const dotsContainer = document.getElementById('dots');
+    let index = 0;
+
+    // Crée les points
+    slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.classList.add('dot');
+      if (i === 0) dot.classList.add('active');
+      dot.addEventListener('click', () => goToSlide(i));
+      dotsContainer.appendChild(dot);
+    });
+    const dots = document.querySelectorAll('.dot');
+
+    function goToSlide(i) {
+      index = i;
+      track.style.transform = `translateX(-${i * 100}%)`;
+      dots.forEach(d => d.classList.remove('active'));
+      dots[i].classList.add('active');
+    }
+
+    // Auto animation
+    setInterval(() => {
+      index = (index + 1) % slides.length;
+      goToSlide(index);
+    }, 3000);
+
+    // Menu responsive
+    const menuToggle = document.getElementById('menu-toggle');
+    const menu = document.getElementById('menu');
+    menuToggle.addEventListener('click', () => {
+      menu.classList.toggle('show');
+    });
+
+
+
+
+
+
+
+    //PRODUITS 
+   document.addEventListener("DOMContentLoaded", () => {
+  const section = document.querySelector(".produits-section");
+  const title = section.querySelector(".section-title");
+  const carousel = section.querySelector(".carousels");
+  const track = section.querySelector(".carousels-track");
+  const slides = Array.from(track.children);
+  const prevBtn = section.querySelector(".carousels-btn.prev");
+  const nextBtn = section.querySelector(".carousels-btn.next");
+
+  let currentIndex = 0;
+  const gap = 20;
+
+  /* Animation du titre */
+  const obs = new IntersectionObserver(entries => {
+    if(entries[0].isIntersecting) {
+      title.classList.add("visible");
+    }
+  }, { threshold: 0.3 });
+  obs.observe(title);
+
+  function getSlidesToShow() {
+    return parseInt(
+      getComputedStyle(carousel).getPropertyValue("--slides-to-show")
+    );
+  }
+
+  function getSlideWidth() {
+    return slides[0].getBoundingClientRect().width + gap;
+  }
+
+  function updateCarousel() {
+    const slidesToShow = getSlidesToShow();
+    const maxIndex = slides.length - slidesToShow;
+    currentIndex = Math.max(0, Math.min(currentIndex, maxIndex));
+
+    track.style.transform = `translateX(-${currentIndex * getSlideWidth()}px)`;
+
+    slides.forEach((slide, i) => {
+      slide.classList.toggle(
+        "in-view",
+        i >= currentIndex && i < currentIndex + slidesToShow
+      );
+    });
+  }
+
+  nextBtn.addEventListener("click", () => {
+    currentIndex++;
+    updateCarousel();
+  });
+
+  prevBtn.addEventListener("click", () => {
+    currentIndex--;
+    updateCarousel();
+  });
+
+  window.addEventListener("resize", updateCarousel);
+
+  updateCarousel();
+});
+    
+
+
+
+
+/*partenaires*/
+
+const reveals = document.querySelectorAll('.box');
+
+window.addEventListener('scroll', () => {
+    const windowHeight = window.innerHeight;
+
+    reveals.forEach(box => {
+        const boxTop = box.getBoundingClientRect().top;
+        if (boxTop < windowHeight - 100) {
+            box.classList.add('active');
+        }
+    });
+});
+
+
+
+
+
+/*contact*/
+// Gestion du formulaire - voir script en bas de page
+
+
+  // Année automatique
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // Animation apparition footer
+  const footer = document.querySelector(".footer");
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        footer.classList.add("footer-visible");
+      }
+    });
+  }, { threshold: 0.2 });
+
+  observer.observe(footer);
+
+  // ===== TRAITEMENT FORMULAIRE DE CONTACT =====
+function submitContactForm(event) {
+    event.preventDefault();
+    
+    // DEBUG : voir si la fonction se lance
+    console.log("Formulaire soumis !");
+    
+    const form = document.getElementById('contactForm');
+    const formData = new FormData(form);
+    const submitBtn = document.getElementById('submitBtn');
+    const originalBtnText = submitBtn.textContent;
+    
+    // Désactiver le bouton pendant l'envoi
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Envoi en cours...';
+    
+    console.log("Envoi de la requête fetch...");
+
+    fetch('php/send_contact.php', {
+      method: 'POST',
+      body: formData
+    })
+    .then(response => {
+      console.log("Réponse reçue :", response.status);
+      return response.text();
+    })
+    .then(text => {
+      console.log("Données :", text);
+      try {
+        const data = JSON.parse(text);
+        if (data.success === true || data.success === "true") {
+          alert('✅ ' + data.message);
+          form.reset();
+          submitBtn.textContent = '✓ Message envoyé!';
+          setTimeout(() => {
+          submitBtn.textContent = originalBtnText;
+          submitBtn.disabled = false;
+        }, 3000);
+      } else {
+        const errorMsg = data.message || 'Erreur inconnue';
+        alert('❌ Erreur: ' + data.message);
+        submitBtn.textContent = originalBtnText;
+        submitBtn.disabled = false;
+      }
+    } catch (e) {
+        console.error('Erreur de parsing JSON:', e);
+        alert('❌ Réponse invalide du serveur. Veuillez réessayer.');
+        submitBtn.textContent = originalBtnText;
+        submitBtn.disabled = false;
+      }
+    })
+    .catch(error => {
+      console.error('Erreur attrapée:', error);
+      alert('❌ Erreur de connexion au serveur. Veuillez réessayer.');
+      submitBtn.textContent = originalBtnText;
+      submitBtn.disabled = false;
+    });
+    return false;
+  }
+</script>
+</body>
+</html>
